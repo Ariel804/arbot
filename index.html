@@ -172,7 +172,7 @@ const IC = {
 // [nombre, descripción, ejemplo, nota, alias, rol ('a' admin, 'o' dueño), soloGrupo]
 const CATS = [
   { id:'general', name:'General', sub:'Lo básico del bot', c:'#46dc8c', cmds:[
-    ['comandos','Envía el enlace a esta guía','.comandos',null,['cmds','lista']],
+    ['menu','Envía el enlace a esta guía de comandos','.menu',null,['help','ayuda']],
     ['ping','Mide qué tan rápido responde el bot','.ping'] ]},
   { id:'stickers', name:'Stickers', sub:'Fotos y videos convertidos en stickers', c:'#5cc8ff', cmds:[
     ['s','Convierte una foto o video en sticker','.s','Responde a la foto o video, o mándalo con .s como texto',['sticker']],
@@ -240,7 +240,6 @@ const CATS = [
     ['detener','Apaga el bot y TODOS los subbots hasta .reanudar','.detener',null,null,'o'],
     ['reanudar','Vuelve a activar todo después de .detener','.reanudar',null,null,'o'],
     ['estado','Tiempo encendido, memoria, grupos y subbots','.estado',null,['status','info'],'o'],
-    ['menu','Lista de comandos en texto, dentro de WhatsApp','.menu',null,['help','ayuda'],'o'],
     ['setprefix','Cambia el símbolo de los comandos de este bot','.setprefix !',null,null,'o'],
     ['setname','Cambia el nombre de perfil del bot','.setname arbot',null,null,'o'] ]}
 ]
