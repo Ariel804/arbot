@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comandos de arbot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a tidy, friendly command guide for a WhatsApp group
+   IDEA a printed field guide: an index of chapters, each with entries and a role stamp
+   PICTURE the arbot badge with live counts by role, then a chapter index of tiles
+   COLOUR deep ink ground, mint #46dc8c lead; amber for admins, violet for owner
+   TYPE Outfit for names and headings + Inter for text
+   LAYOUT hero + chapter index, sticky search and role filter, chapters of command cards */
+:root{color-scheme:light dark;--bg:light-dark(#f2f6f4,#0a1418);--panel:light-dark(#ffffff,#101f26);--panel2:light-dark(#e8f0ec,#162a33);--ink:light-dark(#0c1b20,#eaf5f1);--soft:light-dark(#4e646b,#9cb3b2);--line:light-dark(#d4e3dc,#1f3943);--mint:light-dark(#0b8f55,#46dc8c);--adm:light-dark(#b45309,#fbbf24);--own:light-dark(#7c3aed,#c4b5fd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:150px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.nm{font-family:Outfit,Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(150deg,#0b2a2c 0%,#0e3a33 50%,#173f5a 100%);color:#eafff4;padding:30px 0 26px}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.badge{width:104px;height:104px;border-radius:28px;background:linear-gradient(150deg,#1b5f4c,#0a2a26);box-shadow:inset 0 0 0 2px rgba(70,220,140,.55),0 16px 36px rgba(0,0,0,.35);display:grid;place-items:center}
+.badge svg{width:74px;height:74px}
+.hero h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05}
+.hero p{margin:6px 0 0;color:#b9e8d2;max-width:56ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{display:flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 14px}
+.stat b{font:800 24px Outfit,sans-serif;color:#fff}
+.stat span{font-size:14px;color:#cfeee0}
+.stat.a b{color:#fbbf24}.stat.o b{color:#c4b5fd}.stat.t b{color:#7dfcb5}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tips span{font-size:14px;color:#d7f5e7;background:rgba(0,0,0,.18);border-radius:10px;padding:6px 10px}
+.tips b{color:#7dfcb5;font-weight:600}
+@media(max-width:600px){.top{grid-template-columns:auto minmax(0,1fr);gap:14px}.badge{width:72px;height:72px;border-radius:20px}.badge svg{width:52px;height:52px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><defs><linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dfcb5"/><stop offset="1" stop-color="#2fae6d"/></linearGradient></defs><line x1="40" y1="10" x2="40" y2="20" stroke="#7dfcb5" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="9" r="5" fill="#ffd25a"/><rect x="12" y="20" width="56" height="44" rx="16" fill="url(#hd)"/><rect x="20" y="29" width="40" height="22" rx="11" fill="#0b2a26"/><circle cx="31" cy="40" r="5" fill="#7dfcb5"/><circle cx="49" cy="40" r="5" fill="#7dfcb5"/><circle cx="32.5" cy="38.5" r="1.6" fill="#eafff4"/><circle cx="50.5" cy="38.5" r="1.6" fill="#eafff4"/><rect x="5" y="34" width="8" height="16" rx="4" fill="#2fae6d"/><rect x="67" y="34" width="8" height="16" rx="4" fill="#2fae6d"/><path d="M33 57 q7 5 14 0" stroke="#0b2a26" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1>Comandos de arbot</h1>
+        <p>Guía completa del bot. Busca un comando, filtra por quién puede usarlo y toca cualquier tarjeta para ver el ejemplo.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="tips">
+      <span>Todo empieza con <b>punto</b>: .ping</span>
+      <span><b>@persona</b> = menciónala</span>
+      <span><b>Responder</b> = mantén presionado el mensaje</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.idx{padding-top:22px;padding-bottom:6px}
+.idx h2{margin:0 0 12px;font-size:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.tile{display:flex;align-items:center;gap:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:60px}
+.tile:hover{border-color:var(--c)}
+.tile:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.tile i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;font-style:normal;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.tile i svg{width:21px;height:21px}
+.tile b{font:700 16px Outfit,sans-serif;display:block;line-height:1.2}
+.tile small{color:var(--soft);font-size:13px}
+</style>
+<nav class="idx wrap" aria-label="Categorías">
+  <h2>Categorías</h2>
+  <div class="tiles" id="tiles"></div>
+</nav>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0}
+.barin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:0 12px;height:48px}
+.search:focus-within{border-color:var(--mint)}
+.search svg{width:20px;height:20px;flex:none;color:var(--soft)}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;height:100%;outline:0}
+.clear{border:0;background:var(--panel2);color:var(--soft);width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;display:none}
+.roles{display:flex;gap:6px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:4px}
+.roles button{border:0;background:transparent;color:var(--soft);font:600 14px Inter,sans-serif;border-radius:10px;min-height:38px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.roles button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
+.roles button:focus-visible{outline:3px solid var(--mint)}
+@media(max-width:700px){.barin{grid-template-columns:minmax(0,1fr)}.roles{overflow-x:auto}.roles button{flex:1}}
+</style>
+<div class="bar">
+  <div class="wrap barin">
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar… (sticker, mascota, admin)" autocomplete="off">
+      <button class="clear" id="clear" type="button" aria-label="Borrar búsqueda">×</button>
+    </label>
+    <div class="roles" id="roles" role="group" aria-label="Quién puede usarlo">
+      <button type="button" data-r="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-r="publico" aria-pressed="false">Para todos</button>
+      <button type="button" data-r="admin" aria-pressed="false">Admins</button>
+      <button type="button" data-r="dueno" aria-pressed="false">Dueño</button>
+    </div>
+  </div>
+</div>
+
+<style>
+main{padding:22px 0 40px}
+.sec{margin-bottom:34px}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.sh i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;font-style:normal;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.sh i svg{width:25px;height:25px}
+.sh h2{margin:0;font-size:26px;line-height:1.1}
+.sh p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.sh .n{margin-left:auto;font:700 15px Outfit,sans-serif;border-radius:10px;padding:4px 10px;background:color-mix(in srgb,var(--c) 18%,transparent);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:10px}
+.card{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px 14px 18px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%;display:block}
+.card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.card:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
+.card:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nm{font-size:19px;font-weight:700}
+.tag{font:700 12px Inter,sans-serif;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tag.adm{color:var(--adm);background:color-mix(in srgb,var(--adm) 15%,transparent)}
+.tag.own{color:var(--own);background:color-mix(in srgb,var(--own) 16%,transparent)}
+.tag.grp{color:var(--soft);background:var(--panel2)}
+.chev{margin-left:auto;color:var(--soft);transition:transform .2s}
+.card[aria-expanded=true] .chev{transform:rotate(90deg)}
+.desc{margin:5px 0 0;color:var(--soft);font-size:15px}
+.more{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.card[aria-expanded=true] .more{display:block}
+.ex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ex code{background:var(--panel2);border-radius:10px;padding:7px 10px;font:500 15px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.copy{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:36px;padding:0 12px;font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center}
+.note{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.alias{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.alias b{color:var(--ink);font-weight:600}
+.empty{display:none;text-align:center;color:var(--soft);padding:40px 0}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:18px 0 28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer b{color:var(--ink)}
+</style>
+<main class="wrap">
+  <div id="list"></div>
+  <p class="empty" id="empty">No hay comandos con ese nombre. Prueba con otra palabra o cambia el filtro.</p>
+</main>
+<footer><div class="wrap"><span><b>Admins</b>: solo administradores del grupo.</span><span><b>Dueño</b>: solo el dueño del bot (o de su subbot).</span><span><b>Solo grupos</b>: no funciona en chats privados.</span></div></footer>
+
+<script>
+{
+const IC = {
+  general: '<circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/>',
+  stickers: '<path d="M14 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h8l7-7V6a3 3 0 0 0-3-3h-4Z"/><path d="M14 21v-4a3 3 0 0 1 3-3h4"/><path d="M8.5 14.5c1 1 2.5 1 3.5 0"/>',
+  imagenes: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+  descargas: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  deportes: '<circle cx="12" cy="12" r="9"/><polygon points="12 7.5 16.3 10.6 14.6 15.6 9.4 15.6 7.7 10.6"/><path d="M12 3v4.5M20.6 9.2l-4.3 1.4M17.3 19.3l-2.7-3.7M6.7 19.3l2.7-3.7M3.4 9.2l4.3 1.4"/>',
+  juegos: '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17.5 13.5h.01"/>',
+  economia: '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>',
+  perfil: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  mascotas: '<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 12c-3 0-5 3-5 5 0 1.5 1 2.5 2.5 2.5 1 0 1.7-.5 2.5-.5s1.5.5 2.5.5c1.5 0 2.5-1 2.5-2.5 0-2-2-5-5-5Z"/>',
+  grupo: '<circle cx="9" cy="8" r="3"/><path d="M3 20c.7-3 3-5 6-5s5.3 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15c2.5 0 4.3 1.6 5 4"/>',
+  admin: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+  subbots: '<rect x="5" y="8" width="14" height="11" rx="4"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M2 13h3M19 13h3"/>',
+  dueno: '<path d="m3 8 4 4 5-7 5 7 4-4-2 11H5L3 8Z"/>'
+}
+// [nombre, descripción, ejemplo, nota, alias, rol ('a' admin, 'o' dueño), soloGrupo]
+const CATS = [
+  { id:'general', name:'General', sub:'Lo básico del bot', c:'#46dc8c', cmds:[
+    ['comandos','Envía el enlace a esta guía','.comandos',null,['cmds','lista']],
+    ['ping','Mide qué tan rápido responde el bot','.ping'] ]},
+  { id:'stickers', name:'Stickers', sub:'Fotos y videos convertidos en stickers', c:'#5cc8ff', cmds:[
+    ['s','Convierte una foto o video en sticker','.s','Responde a la foto o video, o mándalo con .s como texto',['sticker']],
+    ['sa','Sticker con sonido a partir de un video','.sa','Responde a un video que tenga audio. La animación dura todo el video.'] ]},
+  { id:'imagenes', name:'Imágenes y búsqueda', sub:'Busca, crea y mejora imágenes', c:'#7dd3fc', cmds:[
+    ['gog','Busca en internet: resumen y artículos, o imágenes','.gog volcanes de Guatemala','Para imágenes empieza con "imagen": .gog imagen quetzal',['google','buscar']],
+    ['pin','Busca en Pinterest y manda 3 fotos en álbum','.pin paisajes de montaña','También acepta un enlace de Pinterest'],
+    ['hd','Duplica el tamaño de una foto y la hace más nítida','.hd','Responde a una foto',['mejorar']],
+    ['wanted','Póster de "Se busca" con la foto de perfil','.wanted @persona','Sin @ sale tu propio póster',['sebusca']] ]},
+  { id:'descargas', name:'Descargas', sub:'Música y videos de redes sociales', c:'#fb7185', cmds:[
+    ['play','Descarga música o audio de YouTube por nombre o enlace','.play Starboy The Weeknd','También acepta enlaces directos de YouTube',['musica','song']],
+    ['tik','Descarga videos o fotos de TikTok sin marca de agua','.tik https://vm.tiktok.com/...','Pega el enlace del video de TikTok',['tiktok','tt']],
+    ['ig','Descarga reels, videos o publicaciones de Instagram','.ig https://www.instagram.com/reel/...','La cuenta o publicación debe ser pública',['instagram']],
+    ['fb','Descarga videos o reels de Facebook','.fb https://www.facebook.com/...','Pega el enlace público del video o reel',['facebook']] ]},
+  { id:'deportes', name:'Deportes', sub:'Horarios, marcadores y partidos en vivo', c:'#a3e635', cmds:[
+    ['ft','Consulta el horario, marcador en vivo y señales de un partido','.ft Barcelona','Muestra la hora según tu país. Las señales aparecen desde 10 min antes del inicio.',['futbol']],
+    ['ft2','Busca señales alternativas si la principal se satura','.ft2 Real Madrid','Usa los portales secundarios de respaldo para el partido'],
+    ['ftlink','Gestiona los portales de transmisión para .ft','.ftlink add https://...','Opciones: .ftlink, .ftlink add <url>, .ftlink rotar, .ftlink del 2, .ftlink default',null,'o'] ]},
+  { id:'juegos', name:'Juegos y diversión', sub:'Para pasar el rato en el grupo', c:'#ff8a5c', cmds:[
+    ['trivia','Pregunta con 4 opciones; quien acierta gana 25 monedas y 10 XP','.trivia','Cada persona puede pedir 5 al día. Responder no tiene límite.'],
+    ['ship','Porcentaje de compatibilidad entre dos personas','.ship @persona1 @persona2'],
+    ['top','Ranking al azar del grupo sobre cualquier tema','.top flojos del grupo','Para elegir cuántos: .top 3 cracks',null,null,true],
+    ['cuantos','Número al azar del 1 al 100 para alguien','.cuantos @persona novias tiene',null,['cuanto']],
+    ['dato','Un dato curioso al azar','.dato',null,['curiosidad']] ]},
+  { id:'economia', name:'Economía', sub:'Monedas, niveles y ranking', c:'#ffd25a', cmds:[
+    ['perfil','Tu tarjeta con nivel, monedas, título y mascotas','.perfil','Con @persona ves la de otro',['profile','nivel']],
+    ['daily','Reclama entre 150 y 300 monedas cada 24 horas','.daily',null,['diario']],
+    ['trabajar','Gana entre 40 y 130 monedas cada hora','.trabajar',null,['work']],
+    ['ranking','Ranking de niveles del grupo','.ranking',null,['niveles'],null,true],
+    ['pagar','Regala monedas a alguien','.pagar @persona 100',null,['transferir']] ]},
+  { id:'perfil', name:'Personaliza tu perfil', sub:'Colores, frase y títulos', c:'#d78bff', cmds:[
+    ['fondo','Cambia el color de tu tarjeta','.fondo morado','Temas: oscuro, morado, azul, rojo, verde, rosa, dorado, océano, atardecer',['tema','color']],
+    ['bio','Frase corta que sale en tu perfil','.bio Fan del café y los videojuegos','Máximo 60 letras. Para quitarla: .bio borrar',['descripcion']],
+    ['tienda','Títulos que puedes comprar con monedas','.tienda',null,['shop']],
+    ['comprar','Compra un título de la tienda','.comprar 3'],
+    ['titulo','Elige qué título mostrar','.titulo 3','Para ocultarlo: .titulo quitar'] ]},
+  { id:'mascotas', name:'Mascotas', sub:'Adopta, cuida y pelea', c:'#ff8fc7', cmds:[
+    ['adoptar','Adopta una mascota y ponle nombre','.adoptar gato Michi','Especies: perro, gato, conejo, zorro, panda, dragon, pollito, rana. La primera es gratis; las demás cuestan 300 monedas. Máximo 3.'],
+    ['mascotas','Estado de tus mascotas: comida, felicidad y nivel','.mascotas',null,['mascota']],
+    ['alimentar','Dale de comer a tu mascota (20 monedas)','.alimentar Michi',null,['comer']],
+    ['jugar','Juega con tu mascota y súbele la felicidad','.jugar Michi','Cada 10 minutos'],
+    ['renombrar','Cambia el nombre de tu mascota','.renombrar Michi Pelusa',null,['nombre']],
+    ['pelea','Pelea de mascotas contra otra persona','.pelea @persona','Para elegir tu mascota: .pelea @persona Michi. Cada 5 minutos.',['batalla']],
+    ['liberar','Deja ir a una de tus mascotas','.liberar Michi'] ]},
+  { id:'grupo', name:'Grupo', sub:'Información y ajustes del grupo', c:'#34d399', cmds:[
+    ['infogrupo','Nombre, miembros, admins y descripción','.infogrupo',null,null,null,true],
+    ['tagall','Menciona a todos los miembros','.tagall Reunión a las 8',null,null,'a',true],
+    ['bienvenida','Saluda a quien entra y despide a quien sale','.bienvenida on','Para apagarla: .bienvenida off',null,'a',true],
+    ['antilink','Borra enlaces a otros grupos o canales','.antilink on','El bot debe ser admin. Para apagarlo: .antilink off',null,'a',true] ]},
+  { id:'admin', name:'Administración', sub:'Control de miembros', c:'#f87171', cmds:[
+    ['expulsar','Saca a alguien del grupo','.expulsar @persona','También respondiendo a un mensaje suyo',['kick'],'a',true],
+    ['promote','Le da admin a alguien','.promote @persona',null,null,'a',true],
+    ['demote','Le quita admin a alguien','.demote @persona',null,null,'a',true],
+    ['cerrar','Solo los admins pueden escribir','.cerrar',null,null,'a',true],
+    ['abrir','Todos pueden escribir otra vez','.abrir',null,null,'a',true] ]},
+  { id:'subbots', name:'Subbots', sub:'Convierte tu número en bot', c:'#b9a4ff', cmds:[
+    ['code','Vincula tu número como subbot con un código de 8 dígitos','.code','Pídelo en privado. Si el bot no ve tu número: .code 50212345678. Tu número queda conectado al servidor del bot, que tendrá acceso a tu WhatsApp.'],
+    ['subbots','Lista de subbots conectados y su estado','.subbots'],
+    ['stopbot','Desvincula tu subbot','.stopbot'] ]},
+  { id:'dueno', name:'Dueño', sub:'Control del bot y de los subbots', c:'#c4b5fd', cmds:[
+    ['apagar','El bot deja de responder solo en este grupo (menos a su dueño)','.off',null,['off'],'o'],
+    ['encender','El bot vuelve a responder en este grupo','.on',null,['on'],'o'],
+    ['offsub','Apaga un subbot en todos lados; su dueño no puede encenderlo','.offsub 50212345678','Sin número muestra la lista. Con "todos" apaga todos.',['apagarsub'],'o'],
+    ['onsub','Vuelve a encender un subbot','.onsub 50212345678','Con "todos" enciende todos',['encendersub'],'o'],
+    ['detener','Apaga el bot y TODOS los subbots hasta .reanudar','.detener',null,null,'o'],
+    ['reanudar','Vuelve a activar todo después de .detener','.reanudar',null,null,'o'],
+    ['estado','Tiempo encendido, memoria, grupos y subbots','.estado',null,['status','info'],'o'],
+    ['menu','Lista de comandos en texto, dentro de WhatsApp','.menu',null,['help','ayuda'],'o'],
+    ['setprefix','Cambia el símbolo de los comandos de este bot','.setprefix !',null,null,'o'],
+    ['setname','Cambia el nombre de perfil del bot','.setname arbot',null,null,'o'] ]}
+]
+
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]))
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+const svg = id => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg>`
+const all = CATS.flatMap(c => c.cmds)
+const nA = all.filter(x => x[5]==='a').length, nO = all.filter(x => x[5]==='o').length
+
+document.getElementById('stats').innerHTML =
+  `<div class="stat t"><b>${all.length}</b><span>comandos</span></div>` +
+  `<div class="stat"><b>${all.length-nA-nO}</b><span>para todos</span></div>` +
+  `<div class="stat a"><b>${nA}</b><span>de admins</span></div>` +
+  `<div class="stat o"><b>${nO}</b><span>del dueño</span></div>`
+
+document.getElementById('tiles').innerHTML = CATS.map(c =>
+  `<a class="tile" href="#${c.id}" style="--c:${c.c}"><i>${svg(c.id)}</i><span><b>${esc(c.name)}</b><small>${c.cmds.length} comando${c.cmds.length===1?'':'s'}</small></span></a>`).join('')
+
+const list = document.getElementById('list'), q = document.getElementById('q'), clr = document.getElementById('clear'), empty = document.getElementById('empty'), roles = document.getElementById('roles')
+let rol = 'todos'
+try { rol = localStorage.getItem('arbot-rol') || 'todos' } catch {}
+const pasaRol = r => rol==='todos' || (rol==='publico' && !r) || (rol==='admin' && r==='a') || (rol==='dueno' && r==='o')
+
+function render() {
+  const t = norm(q.value.trim())
+  clr.style.display = t ? 'block' : 'none'
+  for (const b of roles.children) b.setAttribute('aria-pressed', String(b.dataset.r === rol))
+  let shown = 0
+  list.innerHTML = CATS.map(c => {
+    const cmds = c.cmds.filter(([n,d,ex,note,al,r]) => pasaRol(r) && (!t || norm([n,d,ex,note||'',...(al||[]),c.name, r==='a'?'admin':'', r==='o'?'dueno':''].join(' ')).includes(t)))
+    if (!cmds.length) return ''
+    shown += cmds.length
+    return `<section class="sec" id="${c.id}" style="--c:${c.c}">
+      <div class="sh"><i>${svg(c.id)}</i><div><h2>${esc(c.name)}</h2><p>${esc(c.sub)}</p></div><span class="n">${cmds.length}</span></div>
+      <div class="grid">${cmds.map(([n,d,ex,note,al,r,g]) => `
+        <div class="card" role="button" tabindex="0" aria-expanded="false">
+          <div class="row"><span class="nm">.${esc(n)}</span>${r==='a'?'<span class="tag adm">Admins</span>':''}${r==='o'?'<span class="tag own">Dueño</span>':''}${g?'<span class="tag grp">Solo grupos</span>':''}<span class="chev">›</span></div>
+          <p class="desc">${esc(d)}</p>
+          <div class="more">
+            <div class="ex"><code>${esc(ex)}</code><span class="copy" role="button" tabindex="0" data-copy="${esc(ex)}">Copiar</span></div>
+            ${note?`<p class="note">${esc(note)}</p>`:''}
+            ${al&&al.length?`<p class="alias">También funciona: ${al.map(a=>`<b>.${esc(a)}</b>`).join(', ')}</p>`:''}
+          </div>
+        </div>`).join('')}</div></section>`
+  }).join('')
+  empty.style.display = shown ? 'none' : 'block'
+}
+
+roles.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return
+  rol = b.dataset.r
+  try { localStorage.setItem('arbot-rol', rol) } catch {}
+  render()
+})
+q.addEventListener('input', render)
+clr.addEventListener('click', e => { e.preventDefault(); q.value=''; render(); q.focus() })
+
+async function copiar(el) {
+  try { await navigator.clipboard.writeText(el.dataset.copy); el.textContent = 'Copiado ✓' }
+  catch { el.textContent = 'Mantén presionado el texto' }
+  setTimeout(() => { el.textContent = 'Copiar' }, 1600)
+}
+const abrir = card => card.setAttribute('aria-expanded', String(card.getAttribute('aria-expanded') !== 'true'))
+list.addEventListener('click', e => {
+  const cp = e.target.closest('.copy'); if (cp) { e.stopPropagation(); copiar(cp); return }
+  const card = e.target.closest('.card'); if (card) abrir(card)
+})
+list.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return
+  const cp = e.target.closest('.copy'); if (cp) { e.preventDefault(); e.stopPropagation(); copiar(cp); return }
+  const card = e.target.closest('.card'); if (card && e.target === card) { e.preventDefault(); abrir(card) }
+})
+render()
+}
+</script>
+</body>
+</html>
