@@ -63,7 +63,7 @@ main{padding:8px 0 30px}
 .cmd:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
 .cmd:active{transform:scale(.98)}
 .dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 10px var(--c)}
-.cmd .nm{font-size:clamp(14px,3.9vw,16px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd .nm{font-size:clamp(13px,3.6vw,16px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini{width:22px;height:22px;border-radius:7px;flex:none;display:grid;place-items:center}
 .mini svg{width:13px;height:13px}
 .mini.a{color:var(--adm);background:rgba(251,191,36,.13)}
@@ -84,7 +84,7 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
 .shead{display:flex;align-items:center;gap:16px}
 .ico{width:76px;height:76px;border-radius:24px;flex:none;display:grid;place-items:center;color:var(--c);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 28%,transparent),transparent 70%),#1a2331;border:1px solid var(--line2);box-shadow:0 10px 30px -10px color-mix(in srgb,var(--c) 60%,transparent)}
 .ico svg{width:34px;height:34px}
-.ttl{margin:0;font-size:30px;font-weight:700;line-height:1.1;overflow-wrap:anywhere}
+.ttl{margin:0;font-size:30px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl span{color:var(--c)}
 .catl{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:15px;margin-top:4px}
 .catl svg{width:16px;height:16px;color:var(--c)}
@@ -113,8 +113,84 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#1c2634;border:1px solid var(--line2);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:14px;transition:.25s;z-index:20;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+
+<style>
+/* ===== Capa visual extra: fondo animado, vidrio, brillos y animaciones ===== */
+:root{--glass:rgba(16,24,34,.62);--glass2:rgba(22,32,45,.7)}
+body::before{display:none}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:radial-gradient(1200px 600px at 50% -10%,#0d2230 0%,transparent 60%),var(--bg)}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:flota 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#46dc8c;left:-20vmax;top:-18vmax}
+.aurora i:nth-child(2){background:#38bdf8;right:-22vmax;top:5vmax;animation-duration:28s;animation-delay:-6s;opacity:.22}
+.aurora i:nth-child(3){background:#a78bfa;left:10vmax;top:60vh;animation-duration:32s;animation-delay:-12s;opacity:.16}
+.aurora::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(#000,transparent 75%)}
+@keyframes flota{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.12)}100%{transform:translate(-4vmax,8vmax) scale(.95)}}
+
+/* Hero de vidrio con borde de luz que gira */
+.hero{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06) inset;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),#46dc8c,#38bdf8,#a78bfa,#f472b6,#46dc8c);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira 8s linear infinite;opacity:.75;pointer-events:none}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes gira{to{--ang:360deg}}
+.hero::after{background:radial-gradient(circle,rgba(70,220,140,.25),transparent 65%);animation:late 5s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.15);opacity:.7}}
+.logo{position:relative;animation:sube-baja 4s ease-in-out infinite;box-shadow:inset 0 0 0 1.5px rgba(70,220,140,.6),0 10px 30px -6px rgba(70,220,140,.55)}
+.logo::after{content:"";position:absolute;inset:-6px;border-radius:24px;border:1.5px solid rgba(70,220,140,.45);animation:onda 2.8s ease-out infinite}
+@keyframes sube-baja{50%{transform:translateY(-5px)}}
+@keyframes onda{from{transform:scale(.92);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.hero h1{background:linear-gradient(90deg,#eafff4 0%,#7dfcb5 30%,#7dd3fc 60%,#eafff4 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite}
+@keyframes brillo{to{background-position:200% center}}
+.online{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:600 12px Inter,sans-serif;color:#7dfcb5;background:rgba(70,220,140,.12);border:1px solid rgba(70,220,140,.25);border-radius:999px;padding:3px 10px}
+.online::before{content:"";width:7px;height:7px;border-radius:50%;background:#46dc8c;box-shadow:0 0 0 0 rgba(70,220,140,.7);animation:pulso 1.8s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 7px rgba(70,220,140,0)}100%{box-shadow:0 0 0 0 rgba(70,220,140,0)}}
+.stat{background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
+
+/* Barra de búsqueda y categorías en vidrio */
+.bar{background:linear-gradient(rgba(7,11,16,.85) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.search{background:var(--glass2);backdrop-filter:blur(12px)}
+.chip{background:var(--glass2);backdrop-filter:blur(8px)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 6%,transparent))}
+
+/* Encabezados de sección */
+.sh{position:relative;padding-bottom:10px}
+.sh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,var(--c),transparent 70%);opacity:.55}
+.sh i{box-shadow:0 0 18px -4px var(--c)}
+.sh span{background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);font:700 12px Outfit,sans-serif;padding:3px 9px;border-radius:999px}
+
+/* Tarjetas: vidrio, brillo al pasar y entrada escalonada */
+.cmd{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,var(--glass)),var(--glass));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(255,255,255,.06);animation:entra .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 28ms);transition:transform .18s,border-color .25s,box-shadow .25s}
+.cmd::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);transform:skewX(-20deg);transition:left .6s}
+.cmd:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 10px 24px -12px var(--c)}
+.cmd:hover::after{left:130%}
+.cmd:active{transform:scale(.97)}
+.dot{animation:pulso-c 2.6s ease-in-out infinite}
+@keyframes pulso-c{50%{box-shadow:0 0 14px 2px var(--c)}}
+@keyframes entra{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.sec{animation:entra .4s ease both}
+
+/* Hoja de detalle */
+dialog{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:radial-gradient(120% 70% at 20% 0%,color-mix(in srgb,var(--c) 20%,transparent),transparent 60%),linear-gradient(180deg,rgba(22,30,42,.95),rgba(12,17,25,.97))}
+dialog::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,transparent),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ico{animation:sube-baja 4s ease-in-out infinite}
+.exb{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25))}
+.exb code::before{content:"› ";color:var(--c);font-weight:700}
+.btn.pri{background:linear-gradient(90deg,#7ee0fb,#38bdf8,#818cf8,#7ee0fb);background-size:250% auto;animation:brillo 5s linear infinite}
+.btn.pri:active,.btn.sec:active{transform:scale(.97)}
+.btn{white-space:nowrap;padding:0 12px}
+.acts{grid-template-columns:3fr 2fr}
+@media(max-width:380px){.sheet{padding:14px 16px 20px}.acts{gap:8px}.btn{font-size:14px}}
+@media(max-width:420px){.btn{font-size:15px;gap:7px}.btn svg{width:18px;height:18px}}
+
+/* Botón para volver arriba */
+.arriba{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:var(--glass2);backdrop-filter:blur(12px);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+.arriba.on{opacity:1;transform:none;pointer-events:auto}
+.arriba svg{width:20px;height:20px}
+footer b{color:var(--mint)}
+footer .cor{color:#f472b6;display:inline-block;animation:late 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
+</style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div class="wrap">
   <header class="hero">
@@ -122,7 +198,10 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
       <div class="logo" aria-hidden="true">
         <svg viewBox="0 0 80 80"><defs><linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dfcb5"/><stop offset="1" stop-color="#2fae6d"/></linearGradient></defs><line x1="40" y1="10" x2="40" y2="20" stroke="#7dfcb5" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="9" r="5" fill="#ffd25a"/><rect x="12" y="20" width="56" height="44" rx="16" fill="url(#hd)"/><rect x="20" y="29" width="40" height="22" rx="11" fill="#0b2a26"/><circle cx="31" cy="40" r="5" fill="#7dfcb5"/><circle cx="49" cy="40" r="5" fill="#7dfcb5"/><rect x="5" y="34" width="8" height="16" rx="4" fill="#2fae6d"/><rect x="67" y="34" width="8" height="16" rx="4" fill="#2fae6d"/><path d="M33 57 q7 5 14 0" stroke="#0b2a26" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
       </div>
-      <h1>arbot</h1>
+      <div>
+        <h1>arbot</h1>
+        <span class="online">En línea 24/7</span>
+      </div>
     </div>
     <p>Elige una categoría, busca o toca un comando para ver los detalles.</p>
     <div class="stats" id="stats"></div>
@@ -144,7 +223,8 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
   <div id="list"></div>
   <p class="empty" id="empty">No hay comandos con ese nombre. Prueba otra palabra o cambia el filtro.</p>
 </main>
-<footer>Explora rápido · <b id="total">0</b> comandos · hecho para tu grupo</footer>
+<footer>Explora rápido · <b id="total">0</b> comandos · hecho con <span class="cor">♥</span> para tu grupo</footer>
+<button class="arriba" id="arriba" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></button>
 
 <dialog id="sheet" aria-labelledby="sTtl">
   <div class="sheet">
@@ -216,7 +296,10 @@ const CATS = [
     ['ship','Porcentaje de compatibilidad entre dos personas','.ship @persona1 @persona2'],
     ['top','Ranking al azar del grupo sobre cualquier tema','.top flojos del grupo','Para elegir cuántos: .top 3 cracks',null,null,true],
     ['cuantos','Número al azar del 1 al 100 para alguien','.cuantos @persona novias tiene',null,['cuanto']],
-    ['dato','Un dato curioso al azar (casi 600, sin repetir en el grupo)','.dato',null,['curiosidad']] ]},
+    ['dato','Un dato curioso al azar (casi 600, sin repetir en el grupo)','.dato',null,['curiosidad']],
+    ['quiniela','Abre la quiniela de un partido para apostar monedas en el grupo','.quiniela Real Madrid','Ver cómo va: .quiniela. Al terminar el partido: .quiniela cobrar. Los admins pueden cancelarla con .quiniela cancelar (se devuelven las monedas).',['q'],null,true],
+    ['apostar','Apuesta monedas en la quiniela abierta','.apostar local 200','Opciones: local, empate o visita (o el nombre del equipo). Mínimo 50 monedas; se cierra cuando empieza el partido.',['bet'],null,true],
+    ['confesion','Publica una confesión anónima en un grupo','.confesion Nadie sabe que reprobé cálculo','Mándalo al chat privado del bot. Si compartes varios grupos, te pregunta a cuál.',['confesar','secreto']] ]},
   { id:'economia', name:'Economía', sub:'Monedas, niveles y ranking', c:'#ffd25a', cmds:[
     ['perfil','Tu tarjeta con nivel, monedas, título y mascotas','.perfil','Con @persona ves la de otro',['profile','nivel']],
     ['daily','Reclama entre 150 y 300 monedas cada 24 horas, con bono de racha','.daily','Cada día seguido da 25 monedas extra. A los 7 días ganas un cofre raro.',['diario']],
@@ -249,13 +332,17 @@ const CATS = [
     ['alimentar','Dale de comer a tu mascota (20 monedas)','.alimentar Michi',null,['comer']],
     ['jugar','Juega con tu mascota y súbele la felicidad','.jugar Michi','Cada 10 minutos'],
     ['renombrar','Cambia el nombre de tu mascota','.renombrar Michi Pelusa',null,['nombre']],
-    ['pelea','Pelea de mascotas contra otra persona','.pelea @persona','Para elegir tu mascota: .pelea @persona Michi. Cada 5 minutos.',['batalla']],
+    ['pelea','Pelea de mascotas contra otra persona','.pelea @persona','Cada victoria seguida suma a tu racha y da más monedas. Romperle una racha de 3 o más a alguien da recompensa. Elige tu mascota: .pelea @persona Michi. Cada 5 minutos.',['batalla']],
     ['liberar','Deja ir a una de tus mascotas','.liberar Michi'] ]},
   { id:'grupo', name:'Grupo', sub:'Información y ajustes del grupo', c:'#34d399', cmds:[
     ['infogrupo','Nombre, miembros, admins y descripción','.infogrupo',null,null,null,true],
     ['tagall','Menciona a todos los miembros','.tagall Reunión a las 8',null,null,'a',true],
+    ['aviso','Aviso que notifica a todos sin mostrar la lista de @','.aviso Hoy jugamos a las 8 PM','También puedes responder a un mensaje con .aviso',['hidetag','anuncio','notificar'],'a',true],
+    ['topactivos','Los 10 miembros que más mensajes envían','.topactivos',null,['activos','topchat'],null,true],
+    ['fantasmas','Miembros que casi no hablan o llevan días sin escribir','.fantasmas 7','El número es de días (por defecto 3)',['inactivos','lurkers'],null,true],
     ['bienvenida','Saluda a quien entra y despide a quien sale','.bienvenida on','Para apagarla: .bienvenida off',null,'a',true],
-    ['antilink','Borra enlaces a otros grupos o canales','.antilink on','El bot debe ser admin. Para apagarlo: .antilink off',null,'a',true] ]},
+    ['antilink','Borra enlaces a otros grupos o canales','.antilink on','El bot debe ser admin. Para apagarlo: .antilink off',null,'a',true],
+    ['confesiones','Permite o bloquea las confesiones anónimas en el grupo','.confesiones off','Para volver a permitirlas: .confesiones on',null,'a',true] ]},
   { id:'admin', name:'Admin', sub:'Control de miembros', c:'#f87171', cmds:[
     ['expulsar','Saca a alguien del grupo','.expulsar @persona','También respondiendo a un mensaje suyo',['kick'],'a',true],
     ['promote','Le da admin a alguien','.promote @persona',null,null,'a',true],
@@ -306,7 +393,7 @@ function render() {
   const t = norm(q.value.trim())
   $('clear').style.display = t ? 'grid' : 'none'
   for (const b of chips.children) b.setAttribute('aria-pressed', String(b.dataset.cat === cat))
-  let shown = 0
+  let shown = 0, k = 0
   list.innerHTML = CATS.map((c, ci) => {
     if (cat !== 'todos' && c.id !== cat) return ''
     const items = c.cmds.map((x, i) => [x, i]).filter(([[n,d,ex,note,al,r]]) =>
@@ -316,7 +403,7 @@ function render() {
     return `<section class="sec" id="${c.id}">
       <div class="sh" style="--c:${c.c}"><i>${svg(c.id)}</i><h2>${esc(c.name)}</h2><span>${items.length}</span></div>
       <div class="grid">${items.map(([[n,,,,,r], i]) =>
-        `<button type="button" class="cmd" style="--c:${c.c}" data-k="${ci}-${i}"><span class="dot"></span><span class="nm">.${esc(n)}</span>${r==='a'?`<span class="mini a" title="Solo admins">${svg('admin')}</span>`:''}${r==='o'?`<span class="mini o" title="Solo el dueño">${svg('dueno')}</span>`:''}${chev}</button>`).join('')}</div></section>`
+        `<button type="button" class="cmd" style="--c:${c.c};--i:${Math.min(k++, 24)}" data-k="${ci}-${i}"><span class="dot"></span><span class="nm">.${esc(n)}</span>${r==='a'?`<span class="mini a" title="Solo admins">${svg('admin')}</span>`:''}${r==='o'?`<span class="mini o" title="Solo el dueño">${svg('dueno')}</span>`:''}${chev}</button>`).join('')}</div></section>`
   }).join('')
   $('empty').style.display = shown ? 'none' : 'block'
 }
@@ -328,6 +415,9 @@ chips.addEventListener('click', e => {
   b.scrollIntoView({ inline:'center', block:'nearest', behavior:'smooth' })
 })
 q.addEventListener('input', render)
+const arriba = $('arriba')
+addEventListener('scroll', () => arriba.classList.toggle('on', scrollY > 500), { passive: true })
+arriba.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }))
 $('clear').addEventListener('click', e => { e.preventDefault(); q.value = ''; render(); q.focus() })
 
 // Hoja de detalle
@@ -348,6 +438,9 @@ list.addEventListener('click', e => {
   $('sNote').textContent = note || ''
   $('sAlias').innerHTML = al && al.length ? `También funciona: ${al.map(a => `<b>.${esc(a)}</b>`).join(', ')}` : ''
   sheet.showModal()
+  // Achicar el título si el nombre es largo, hasta que quepa
+  const tt = $('sTtl'); let fs = 30; tt.style.fontSize = ''
+  while (tt.scrollWidth > tt.clientWidth && fs > 16) tt.style.fontSize = (fs -= 2) + 'px'
   $('sCopy').focus()
 })
 const cerrar = () => sheet.close()
