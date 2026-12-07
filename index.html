@@ -190,6 +190,13 @@ dialog::before{content:"";position:absolute;inset:0;border-radius:inherit;paddin
 footer b{color:var(--mint)}
 footer .cor{color:#f472b6;display:inline-block;animation:late 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
+@media (prefers-color-scheme:dark){
+  .aurora{background:radial-gradient(1200px 600px at 50% -10%,#14384f 0%,transparent 60%),#0d1622}
+  .aurora i{opacity:.45}
+  .aurora i:nth-child(2){opacity:.38}
+  .aurora i:nth-child(3){opacity:.28}
+  :root{--glass:rgba(28,40,56,.62);--glass2:rgba(34,48,66,.7)}
+}
 </style>
 </head>
 <body>
