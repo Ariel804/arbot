@@ -281,7 +281,9 @@ const CATS = [
     ['gog','Busca en internet: resumen y artículos, o imágenes','.gog volcanes de Guatemala','Para imágenes empieza con "imagen": .gog imagen quetzal',['google','buscar']],
     ['pin','Busca en Pinterest y manda 3 fotos en álbum','.pin paisajes de montaña','También acepta un enlace de Pinterest'],
     ['hd','Duplica el tamaño de una foto y la hace más nítida','.hd','Responde a una foto',['mejorar']],
-    ['wanted','Póster de "Se busca" con la foto de perfil','.wanted @persona','Sin @ sale tu propio póster',['sebusca']] ]},
+    ['wanted','Póster de "Se busca" con la foto de perfil','.wanted @persona','Sin @ sale tu propio póster',['sebusca']],
+    ['ph','Monta una foto o sticker dentro de una interfaz parodia de PH','.ph Lo agarraron en 4K | Canal Oficial','Responde a una foto o sticker. Si no escribes título ni canal, usa uno al azar y tu nombre.',['pornhub','hub']],
+    ['x','Monta una foto o sticker dentro de una interfaz parodia de XNXX','.x Filtrado sin censura | Canal Oficial','Responde a una foto o sticker. Si no escribes título ni canal, usa uno al azar y tu nombre.',['xnxx','xn']] ]},
   { id:'descargas', name:'Descargas', sub:'Música y videos de redes sociales', c:'#fb7185', cmds:[
     ['play','Descarga música o audio de YouTube por nombre o enlace','.play Starboy The Weeknd','También acepta enlaces directos de YouTube',['musica','song']],
     ['tik','Descarga videos o fotos de TikTok sin marca de agua','.tik https://vm.tiktok.com/...','Pega el enlace del video de TikTok',['tiktok','tt']],
@@ -368,7 +370,7 @@ const CATS = [
 
 const $ = id => document.getElementById(id)
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]))
-const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const svg = id => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[id] || IC.general}</svg>`
 const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>'
 const all = CATS.flatMap(c => c.cmds)
