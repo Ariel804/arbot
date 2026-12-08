@@ -305,7 +305,11 @@ const CATS = [
     ['ftlink','Gestiona los portales de transmisión para .ft','.ftlink add https://...','Opciones: .ftlink, .ftlink add <url>, .ftlink rotar, .ftlink del 2, .ftlink default',null,'o'] ]},
   { id:'juegos', name:'Juegos', sub:'Para pasar el rato en el grupo', c:'#ff8a5c', cmds:[
     ['trivia','Pregunta con 4 opciones; quien acierta gana 25 monedas y 10 XP','.trivia','Cada persona puede pedir 5 al día. Responder no tiene límite.'],
-    ['ship','Porcentaje de compatibilidad entre dos personas','.ship @persona1 @persona2'],
+    ['ship','Tarjeta de compatibilidad entre dos personas, con sus fotos','.ship @persona1 @persona2','Junta sus nombres en un nombre de pareja. Con más de 80% les sugiere casarse con .marry'],
+    ['marry','Propón matrimonio a alguien o mira tu estado civil','.marry @persona','La otra persona tiene 60 segundos para responder. Sin @ muestra con quién estás casado. Sale en tu .perfil.',['casarse','boda'],null,true],
+    ['aceptar','Acepta una propuesta de matrimonio','.aceptar',null,null,null,true],
+    ['rechazar','Rechaza una propuesta de matrimonio','.rechazar',null,null,null,true],
+    ['divorcio','Termina tu matrimonio','.divorcio',null,['divorciarse']],
     ['top','Ranking al azar del grupo sobre cualquier tema','.top flojos del grupo','Para elegir cuántos: .top 3 cracks',null,null,true],
     ['cuantos','Número al azar del 1 al 100 para alguien','.cuantos @persona novias tiene',null,['cuanto']],
     ['dato','Un dato curioso al azar (casi 600, sin repetir en el grupo)','.dato',null,['curiosidad']],
