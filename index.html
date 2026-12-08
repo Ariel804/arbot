@@ -377,6 +377,7 @@ const CATS = [
   { id:'dueno', name:'Dueño', sub:'Control del bot y de los subbots', c:'#c4b5fd', cmds:[
     ['apagar','El bot deja de responder solo en este grupo (menos a su dueño)','.off',null,['off'],'o'],
     ['encender','El bot vuelve a responder en este grupo','.on',null,['on'],'o'],
+    ['grupos','Lista de grupos del bot con su estado 🟢/🔴','.grupos','Solo por chat privado. Para apagar o encender grupos sin escribir en ellos: .off 3 5 / .on 3',null,'o'],
     ['offsub','Apaga un subbot en todos lados; su dueño no puede encenderlo','.offsub 50212345678','Sin número muestra la lista. Con "todos" apaga todos.',['apagarsub'],'o'],
     ['onsub','Vuelve a encender un subbot','.onsub 50212345678','Con "todos" enciende todos',['encendersub'],'o'],
     ['detener','Apaga el bot y TODOS los subbots hasta .reanudar','.detener',null,null,'o'],
