@@ -329,6 +329,11 @@ const CATS = [
     ['robar','Intenta robarle monedas en mano a alguien','.robar @persona','40% de éxito. Si te atrapan pagas una multa. Cada 10 minutos.',['rob'],null,true],
     ['ranking','Top 10 de monedas del grupo en una imagen con podio','.ranking','Suma las monedas en mano y en el banco. Abajo sale tu posición.',['ricos','millonarios','niveles'],null,true],
     ['pagar','Regala monedas a alguien','.pagar @persona 100',null,['transferir']],
+    ['tienda','Catálogo en imagen: propiedades, títulos, marcos, fondos y regalos','.tienda','Por sección: .tienda propiedades / titulos / marcos / fondos / regalos',['shop','store']],
+    ['comprar','Compra algo de la tienda','.comprar casa','Títulos: .comprar 15. Marcos: .comprar marco oro. Fondos: .comprar fondo galaxia. Si no alcanza lo de la mano, se toma del banco.',['buy']],
+    ['propiedades','Tus propiedades y cuánto te pagan al día','.propiedades','Para vender una (recuperas el 50%): .propiedades vender casa',['props','bienes']],
+    ['cobrar','Cobra la renta de tus propiedades','.cobrar','La renta se junta hasta 3 días; después deja de sumar',['renta']],
+    ['regalar','Regálale algo de la tienda a alguien; sale en su perfil','.regalar @persona rosa','Rosa, chocolate, peluche, ramo, pastel, champan, anillo, trofeo, diamante o corona',['gift','regalo'],null,true],
     ['casino','Berto\'s Play: juegos del casino y tus estadísticas','.casino','Apuestas de 10 a 10,000 monedas en mano. 15 segundos entre jugadas.'],
     ['ruleta','Ruleta de Berto\'s Play: apuesta a color, par/impar, docena o número','.ruleta 200 rojo','Rojo/negro, par/impar y bajo/alto pagan x2; docenas (d1, d2, d3) x3; un número exacto x36.',['rul']],
     ['tragamonedas','Tragamonedas de Berto\'s Play: tres iguales pagan hasta x150','.tragamonedas 100','Dos iguales pagan x1.2. También acepta todo o mitad.',['slots','slot']],
@@ -340,12 +345,11 @@ const CATS = [
     ['inventario','Tus objetos, cofres y cuánto valen','.inventario',null,['inv','mochila']],
     ['vender','Vende tus objetos por monedas','.vender oro 2','Para vender todo: .vender todo',['sell']],
     ['cofre','Compra y abre cofres con monedas y objetos','.cofre abrir raro','Ver precios: .cofre. Comprar: .cofre comprar raro. Tipos: común (120), raro (450), legendario (1500). Máximo 10 compras por hora.',['cofres']] ]},
-  { id:'perfil', name:'Perfil', sub:'Colores, frase y títulos', c:'#d78bff', cmds:[
-    ['fondo','Cambia el color de tu tarjeta','.fondo morado','Temas: oscuro, morado, azul, rojo, verde, rosa, dorado, océano, atardecer',['tema','color']],
+  { id:'perfil', name:'Perfil', sub:'Fondos, marcos, frase y títulos', c:'#d78bff', cmds:[
+    ['fondo','Cambia el fondo de tu tarjeta','.fondo morado','Gratis: oscuro, morado, azul, rojo, verde, rosa, dorado, océano, atardecer. Los exclusivos se compran en .tienda fondos',['tema','color']],
     ['bio','Frase corta que sale en tu perfil','.bio Fan del café y los videojuegos','Máximo 60 letras. Para quitarla: .bio borrar',['descripcion']],
-    ['tienda','Títulos que puedes comprar con monedas','.tienda',null,['shop']],
-    ['comprar','Compra un título de la tienda','.comprar 3'],
-    ['titulo','Elige qué título mostrar','.titulo 3','Para ocultarlo: .titulo quitar'] ]},
+    ['titulo','Elige qué título mostrar','.titulo 3','Para ocultarlo: .titulo quitar'],
+    ['marco','Ponte un marco que compraste en la tienda','.marco oro','Para quitarlo: .marco quitar. Sin nombre muestra los tuyos.'] ]},
   { id:'mascotas', name:'Mascotas', sub:'Adopta, cuida y pelea', c:'#ff8fc7', cmds:[
     ['adoptar','Adopta una mascota y ponle nombre','.adoptar gato Michi','Especies: perro, gato, conejo, zorro, panda, dragon, pollito, rana. La primera es gratis; las demás cuestan 300 monedas. Máximo 3.'],
     ['mascotas','Estado de tus mascotas: comida, felicidad y nivel','.mascotas',null,['mascota']],
