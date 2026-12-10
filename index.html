@@ -115,6 +115,24 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
 .btn.sec{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#1c2634;border:1px solid var(--line2);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:14px;transition:.25s;z-index:20;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Tarjeta: tú también puedes tener tu bot */
+.sub{margin-top:14px;border-radius:24px;padding:20px;background:linear-gradient(160deg,#0f1f18 0%,#0d1620 70%);border:1px solid rgba(70,220,140,.28);box-shadow:0 18px 40px -24px rgba(70,220,140,.45)}
+.sub h2{margin:0;font:800 21px/1.2 Outfit,Inter,sans-serif;color:var(--ink);display:flex;align-items:center;gap:10px}
+.sub h2 svg{width:26px;height:26px;color:var(--mint);flex:none}
+.sub ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
+.sub li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:15px}
+.sub li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px Outfit,sans-serif;color:#06240f;background:var(--mint)}
+.sub li b{color:var(--mint)}
+.sub code{font:600 14px ui-monospace,monospace;color:var(--mint);background:rgba(70,220,140,.12);padding:1px 6px;border-radius:6px}
+.sub .avi{margin:14px 0 0;color:var(--soft);font-size:14px;border-left:0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sub .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sub .acc a{flex:1 1 200px;min-height:50px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 16px Outfit,Inter,sans-serif;text-decoration:none}
+.sub .acc a svg{width:20px;height:20px;flex:none}
+.sub .acc .p{background:var(--mint);color:#06240f}
+.sub .acc .s{border:1.5px solid rgba(70,220,140,.5);color:var(--mint);background:rgba(70,220,140,.06)}
+.sub .acc a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+footer .canal{color:var(--mint);text-decoration:none;font-weight:600}
 </style>
 
 <style>
@@ -216,6 +234,20 @@ footer .cor{color:#f472b6;display:inline-block;animation:late 1.6s ease-in-out i
     <p>Elige una categoría, busca o toca un comando para ver los detalles.</p>
     <div class="stats" id="stats"></div>
   </header>
+  <section class="sub" aria-labelledby="subT">
+    <h2 id="subT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/></svg>Tú también puedes tener tu bot</h2>
+    <ol>
+      <li><span>Toca <b>Hablar con arbot</b> y envía <code>.code</code> en el chat privado.</span></li>
+      <li><span>El bot te responde con un <b>código de 8 dígitos</b>.</span></li>
+      <li><span>En tu WhatsApp ve a <b>⋮ → Dispositivos vinculados → Vincular un dispositivo → Vincular con número de teléfono</b>.</span></li>
+      <li><span>Escribe el código y listo: tu número ya funciona como bot.</span></li>
+    </ol>
+    <p class="avi">Tu número funcionará como bot. Puedes desconectarlo cuando quieras con <code>.stopbot</code> o desde Dispositivos vinculados.</p>
+    <div class="acc">
+      <a class="p" href="https://wa.me/50230686709?text=.code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.8A8 8 0 1 1 21 12z"/></svg>Hablar con arbot</a>
+      <a class="s" href="https://whatsapp.com/channel/0029VbDnyYbI1rco4A06ie3c" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>Seguir el canal</a>
+    </div>
+  </section>
 </div>
 
 <div class="bar">
@@ -233,7 +265,7 @@ footer .cor{color:#f472b6;display:inline-block;animation:late 1.6s ease-in-out i
   <div id="list"></div>
   <p class="empty" id="empty">No hay comandos con ese nombre. Prueba otra palabra o cambia el filtro.</p>
 </main>
-<footer>Explora rápido · <b id="total">0</b> comandos · hecho con <span class="cor">♥</span> para tu grupo</footer>
+<footer>📢 Novedades y avisos en <a class="canal" href="https://whatsapp.com/channel/0029VbDnyYbI1rco4A06ie3c" target="_blank" rel="noopener">nuestro canal</a><br>Explora rápido · <b id="total">0</b> comandos · hecho con <span class="cor">♥</span> para tu grupo</footer>
 <button class="arriba" id="arriba" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></button>
 
 <dialog id="sheet" aria-labelledby="sTtl">
@@ -286,14 +318,16 @@ const CATS = [
     ['ping','Mide qué tan rápido responde el bot','.ping'] ]},
   { id:'stickers', name:'Stickers', sub:'Fotos y videos convertidos en stickers', c:'#5cc8ff', cmds:[
     ['s','Convierte una foto o video en sticker sin marco','.s','Responde a la foto o video, o mándalo con .s como texto. Con .s c llena todo el cuadro.',['sticker']],
-    ['sa','Sticker con sonido a partir de un video','.sa','Responde a un video que tenga audio. La animación dura todo el video. Con .sa c llena todo el cuadro.'] ]},
+    ['sa','Sticker con sonido a partir de un video','.sa','Responde a un video que tenga audio. La animación dura todo el video. Con .sa c llena todo el cuadro.'],
+    ['toimg','Convierte un sticker en imagen (o en video si es animado)','.toimg','Responde a un sticker. Los normales llegan como imagen PNG y los animados como video.',['toimage','img']] ]},
   { id:'imagenes', name:'Imágenes', sub:'Busca, crea y mejora imágenes', c:'#7dd3fc', cmds:[
     ['gog','Busca en internet: resumen y artículos, o imágenes','.gog volcanes de Guatemala','Para imágenes empieza con "imagen": .gog imagen quetzal',['google','buscar']],
     ['pin','Busca en Pinterest y manda 3 fotos en álbum','.pin paisajes de montaña','También acepta un enlace de Pinterest'],
     ['hd','Duplica el tamaño de una foto y la hace más nítida','.hd','Responde a una foto',['mejorar']],
     ['wanted','Póster de "Se busca" con la foto de perfil','.wanted @persona','Sin @ sale tu propio póster',['sebusca']],
     ['ph','Monta una foto o sticker dentro de una interfaz parodia de PH','.ph Lo agarraron en 4K | Canal Oficial','Responde a una foto o sticker. Si no escribes título ni canal, usa uno al azar y tu nombre.',['pornhub','hub']],
-    ['x','Monta una foto o sticker dentro de una interfaz parodia de XNXX','.x Filtrado sin censura | Canal Oficial','Responde a una foto o sticker. Si no escribes título ni canal, usa uno al azar y tu nombre.',['xnxx','xn']] ]},
+    ['x','Monta una foto o sticker dentro de una interfaz parodia de XNXX','.x Filtrado sin censura | Canal Oficial','Responde a una foto o sticker. Si no escribes título ni canal, usa uno al azar y tu nombre.',['xnxx','xn']],
+    ['fotop','Obtiene la foto de perfil de un usuario','.fotop @persona','Responde a un mensaje, menciona con @ o escribe el número. Sin parámetro muestra tu propia foto.',['pp','foto','avatar']] ]},
   { id:'descargas', name:'Descargas', sub:'Música y videos de redes sociales', c:'#fb7185', cmds:[
     ['play','Descarga música o audio de YouTube por nombre o enlace','.play Starboy The Weeknd','También acepta enlaces directos de YouTube',['musica','song']],
     ['tik','Descarga videos o fotos de TikTok sin marca de agua','.tik https://vm.tiktok.com/...','Pega el enlace del video de TikTok',['tiktok','tt']],
@@ -344,7 +378,7 @@ const CATS = [
     ['cazar','Caza presas para vender','.cazar','Cada 10 minutos',['caza']],
     ['inventario','Tus objetos, cofres y cuánto valen','.inventario',null,['inv','mochila']],
     ['vender','Vende tus objetos por monedas','.vender oro 2','Para vender todo: .vender todo',['sell']],
-    ['cofre','Compra y abre cofres con monedas y objetos','.cofre abrir raro','Ver precios: .cofre. Comprar: .cofre comprar raro. Tipos: común (120), raro (450), legendario (1500). Máximo 10 compras por hora.',['cofres']] ]},
+    ['cofre','Compra y abre cofres con monedas y objetos','.cofre abrir raro','Ver precios: .cofre. Comprar: .cofre comprar raro. Tipos: común (120), raro (450), legendario (1750). Máximo 10 compras cada 2 horas.',['cofres']] ]},
   { id:'perfil', name:'Perfil', sub:'Fondos, marcos, frase y títulos', c:'#d78bff', cmds:[
     ['fondo','Cambia el fondo de tu tarjeta','.fondo morado','Gratis: oscuro, morado, azul, rojo, verde, rosa, dorado, océano, atardecer. Los exclusivos se compran en .tienda fondos',['tema','color']],
     ['bio','Frase corta que sale en tu perfil','.bio Fan del café y los videojuegos','Máximo 60 letras. Para quitarla: .bio borrar',['descripcion']],
