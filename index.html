@@ -126,8 +126,8 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
 .sub li b{color:var(--mint)}
 .sub code{font:600 14px ui-monospace,monospace;color:var(--mint);background:rgba(70,220,140,.12);padding:1px 6px;border-radius:6px}
 .sub .avi{margin:14px 0 0;color:var(--soft);font-size:14px;border-left:0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.sub .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.sub .acc a{flex:1 1 200px;min-height:50px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 16px Outfit,Inter,sans-serif;text-decoration:none}
+.sub .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sub .acc a{flex:1 1 150px;min-height:46px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 16px Outfit,Inter,sans-serif;text-decoration:none}
 .sub .acc a svg{width:20px;height:20px;flex:none}
 .sub .acc .p{background:var(--mint);color:#06240f}
 .sub .acc .s{border:1.5px solid rgba(70,220,140,.5);color:var(--mint);background:rgba(70,220,140,.06)}
@@ -138,6 +138,14 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
 .sub .ben li{display:list-item;counter-increment:none;font-size:14px}
 .sub .ben li::before{content:none}
 .sub .ben li b{display:inline;font:inherit;color:var(--mint);margin:0}
+.sub summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px}
+.sub summary::-webkit-details-marker{display:none}
+.sub summary h2{flex:1;font-size:19px}
+.sub .sub-ver{flex:none;display:inline-flex;align-items:center;gap:4px;font:600 13px Outfit,Inter,sans-serif;color:var(--mint);background:rgba(70,220,140,.1);border:1px solid rgba(70,220,140,.3);border-radius:999px;padding:5px 10px}
+.sub .sub-ver svg{width:16px;height:16px;transition:transform .2s}
+.sub details[open] .sub-ver svg{transform:rotate(180deg)}
+.sub summary:focus-visible{outline:3px solid var(--mint);outline-offset:4px;border-radius:12px}
+.sub details[open] summary{margin-bottom:2px}
 footer .canal{color:var(--mint);text-decoration:none;font-weight:600}
 </style>
 
@@ -241,7 +249,8 @@ footer .cor{color:#f472b6;display:inline-block;animation:late 1.6s ease-in-out i
     <div class="stats" id="stats"></div>
   </header>
   <section class="sub" aria-labelledby="subT">
-    <h2 id="subT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/></svg>Tú también puedes tener tu bot</h2>
+    <details>
+      <summary><h2 id="subT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/></svg>Tú también puedes tener tu bot</h2><span class="sub-ver">Ver cómo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
     <ol>
       <li><span>Toca <b>Hablar con arbot</b> y envía <code>.code</code> en el chat privado.</span></li>
       <li><span>El bot te responde con un <b>código de 8 dígitos</b>.</span></li>
@@ -259,6 +268,7 @@ footer .cor{color:#f472b6;display:inline-block;animation:late 1.6s ease-in-out i
       </ul>
     </div>
     <p class="avi">Tu número funcionará como bot. Puedes desconectarlo cuando quieras con <code>.stopbot</code> o desde Dispositivos vinculados.</p>
+    </details>
     <div class="acc">
       <a class="p" href="https://wa.me/50230686709?text=.code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.8A8 8 0 1 1 21 12z"/></svg>Hablar con arbot</a>
       <a class="s" href="https://whatsapp.com/channel/0029VbDnyYbI1rco4A06ie3c" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>Seguir el canal</a>
