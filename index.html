@@ -132,6 +132,12 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
 .sub .acc .p{background:var(--mint);color:#06240f}
 .sub .acc .s{border:1.5px solid rgba(70,220,140,.5);color:var(--mint);background:rgba(70,220,140,.06)}
 .sub .acc a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.sub .ben{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(70,220,140,.07);border:1px solid rgba(70,220,140,.22)}
+.sub .ben b{display:block;font:700 15px Outfit,Inter,sans-serif;color:var(--mint);margin-bottom:6px}
+.sub .ben ul{margin:0;padding-left:18px;color:var(--ink);font-size:14px;display:grid;gap:4px}
+.sub .ben li{display:list-item;counter-increment:none;font-size:14px}
+.sub .ben li::before{content:none}
+.sub .ben li b{display:inline;font:inherit;color:var(--mint);margin:0}
 footer .canal{color:var(--mint);text-decoration:none;font-weight:600}
 </style>
 
@@ -242,6 +248,16 @@ footer .cor{color:#f472b6;display:inline-block;animation:late 1.6s ease-in-out i
       <li><span>En tu WhatsApp ve a <b>⋮ → Dispositivos vinculados → Vincular un dispositivo → Vincular con número de teléfono</b>.</span></li>
       <li><span>Escribe el código y listo: tu número ya funciona como bot.</span></li>
     </ol>
+    <div class="ben">
+      <b>Beneficios de tener tu bot</b>
+      <ul>
+        <li>Insignia <b>🤖 Dueño de subbot</b> en tu <code>.perfil</code> y 🤖 junto a tu nombre en el <code>.ranking</code></li>
+        <li>Fondo exclusivo <code>.fondo holografico</code></li>
+        <li>Recordatorios por privado cuando tu <code>.daily</code> o tu renta están listos</li>
+        <li>Cofres cada 1 hora (en vez de 2) y compra por cantidad: <code>.cofre comprar legendario 10</code></li>
+        <li>Estadísticas con <code>.mibot</code> y tu propio nombre, prefijo y bienvenida con <code>.miconfig</code></li>
+      </ul>
+    </div>
     <p class="avi">Tu número funcionará como bot. Puedes desconectarlo cuando quieras con <code>.stopbot</code> o desde Dispositivos vinculados.</p>
     <div class="acc">
       <a class="p" href="https://wa.me/50230686709?text=.code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.8A8 8 0 1 1 21 12z"/></svg>Hablar con arbot</a>
@@ -314,7 +330,7 @@ const IC = {
 // [nombre, descripción, ejemplo, nota, alias, rol ('a' admin, 'o' dueño), soloGrupo]
 const CATS = [
   { id:'general', name:'General', sub:'Lo básico del bot', c:'#46dc8c', cmds:[
-    ['menu','Envía el enlace a esta guía de comandos','.menu',null,['help','ayuda']],
+    ['menu','Envía el enlace a esta guía de comandos y los comandos más usados con ese bot','.menu','Arriba muestra los 5 comandos más usados con ese bot (sin los de dueño o admins).',['help','ayuda']],
     ['ping','Mide qué tan rápido responde el bot','.ping'] ]},
   { id:'stickers', name:'Stickers', sub:'Fotos y videos convertidos en stickers', c:'#5cc8ff', cmds:[
     ['s','Convierte una foto o video en sticker sin marco','.s','Responde a la foto o video, o mándalo con .s como texto. Con .s c llena todo el cuadro.',['sticker']],
@@ -361,8 +377,10 @@ const CATS = [
     ['depositar','Guarda monedas en el banco, donde no te las pueden robar','.depositar 500','También: .depositar todo',['dep']],
     ['retirar','Saca monedas del banco','.retirar 500','También: .retirar todo',['ret']],
     ['robar','Intenta robarle monedas en mano a alguien','.robar @persona','40% de éxito. Si te atrapan pagas una multa. Cada 10 minutos.',['rob'],null,true],
-    ['ranking','Top 10 de monedas del grupo en una imagen con podio','.ranking','Suma las monedas en mano y en el banco. Abajo sale tu posición.',['ricos','millonarios','niveles'],null,true],
+    ['ranking','Top 10 de monedas del grupo en una imagen con podio','.ranking','Suma las monedas en mano y en el banco. Abajo sale tu posición. Los dueños de subbot salen con 🤖.',['ricos','millonarios','niveles'],null,true],
     ['pagar','Regala monedas a alguien','.pagar @persona 100',null,['transferir']],
+    ['prestar','Presta monedas con intereses; al vencer se cobra solo','.prestar @persona 1000 24h','Plazos: 1h (5%), 6h (10%), 24h (15%), 3d (25%), 7d (40%). La otra persona acepta con .prestamo aceptar. Al vencer se cobra de la mano y luego del banco; si no le alcanza, se cobra en cuanto junte el total.',['loan'],null,true],
+    ['prestamo','Lo que debes y lo que te deben','.prestamo','También: .prestamo aceptar, .prestamo rechazar y .prestamo pagar (pagar antes del plazo). Con un préstamo vencido sin pagar sales como moroso y no puedes usar el casino ni la rifa.',['deuda','prestamos']],
     ['tienda','Catálogo en imagen: propiedades, títulos, marcos, fondos y regalos','.tienda','Por sección: .tienda propiedades / titulos / marcos / fondos / regalos',['shop','store']],
     ['comprar','Compra algo de la tienda','.comprar casa','Títulos: .comprar 15. Marcos: .comprar marco oro. Fondos: .comprar fondo galaxia. Si no alcanza lo de la mano, se toma del banco.',['buy']],
     ['propiedades','Tus propiedades y cuánto te pagan al día','.propiedades','Para vender una (recuperas el 50%): .propiedades vender casa',['props','bienes']],
@@ -372,15 +390,19 @@ const CATS = [
     ['ruleta','Ruleta de Berto\'s Play: apuesta a color, par/impar, docena o número','.ruleta 200 rojo','Rojo/negro, par/impar y bajo/alto pagan x2; docenas (d1, d2, d3) x3; un número exacto x36.',['rul']],
     ['tragamonedas','Tragamonedas de Berto\'s Play: tres iguales pagan hasta x150','.tragamonedas 100','Dos iguales pagan x1.2. También acepta todo o mitad.',['slots','slot']],
     ['rifa','Rifa con pozo acumulado: el ganador se lleva todo el bote','.rifa 200','Cada moneda es un boleto. Dura 3 minutos; mínimo 2 participantes o se devuelve todo. Ver el bote: .rifa',['sorteo','loteria'],null,true] ]},
-  { id:'aventura', name:'Aventura', sub:'Pesca, minería, caza y cofres', c:'#38bdf8', cmds:[
+  { id:'aventura', name:'Aventura', sub:'Pesca, minería, caza, tala, exploración y más', c:'#38bdf8', cmds:[
     ['pescar','Pesca objetos para vender','.pescar','Cada 10 minutos. Hay objetos comunes, raros, épicos y legendarios.',['pesca']],
     ['minar','Mina minerales y gemas para vender','.minar','Cada 10 minutos',['mina']],
     ['cazar','Caza presas para vender','.cazar','Cada 10 minutos',['caza']],
+    ['talar','Tala árboles: madera, resina y más','.talar','Cada 10 minutos',['tala','madera']],
+    ['explorar','Explora ruinas y encuentra tesoros','.explorar','Cada 10 minutos',['explora']],
+    ['bucear','Busca objetos en el fondo del mar','.bucear','Cada 10 minutos',['buceo']],
+    ['cosechar','Cosecha frutas y cultivos para vender','.cosechar','Cada 10 minutos',['cosecha','granja']],
     ['inventario','Tus objetos, cofres y cuánto valen','.inventario',null,['inv','mochila']],
     ['vender','Vende tus objetos por monedas','.vender oro 2','Para vender todo: .vender todo',['sell']],
-    ['cofre','Compra y abre cofres con monedas y objetos','.cofre abrir raro','Ver precios: .cofre. Comprar: .cofre comprar raro. Tipos: común (120), raro (450), legendario (1750). Máximo 10 compras cada 2 horas.',['cofres']] ]},
+    ['cofre','Compra y abre cofres con monedas y objetos','.cofre abrir raro','Ver precios: .cofre. Comprar: .cofre comprar raro. Tipos: común (120), raro (450), legendario (1750). Máximo 10 compras cada 2 horas (cada hora si tienes subbot 🤖). Los dueños de subbot pueden comprar varios a la vez: .cofre comprar legendario 10.',['cofres']] ]},
   { id:'perfil', name:'Perfil', sub:'Fondos, marcos, frase y títulos', c:'#d78bff', cmds:[
-    ['fondo','Cambia el fondo de tu tarjeta','.fondo morado','Gratis: oscuro, morado, azul, rojo, verde, rosa, dorado, océano, atardecer. Los exclusivos se compran en .tienda fondos',['tema','color']],
+    ['fondo','Cambia el fondo de tu tarjeta','.fondo morado','Gratis: oscuro, morado, azul, rojo, verde, rosa, dorado, océano, atardecer. Los exclusivos se compran en .tienda fondos. Los dueños de subbot tienen además el fondo holografico.',['tema','color']],
     ['bio','Frase corta que sale en tu perfil','.bio Fan del café y los videojuegos','Máximo 60 letras. Para quitarla: .bio borrar',['descripcion']],
     ['titulo','Elige qué título mostrar','.titulo 3','Para ocultarlo: .titulo quitar'],
     ['marco','Ponte un marco que compraste en la tienda','.marco oro','Para quitarlo: .marco quitar. Sin nombre muestra los tuyos.'] ]},
@@ -411,7 +433,9 @@ const CATS = [
   { id:'subbots', name:'Subbots', sub:'Convierte tu número en bot', c:'#b9a4ff', cmds:[
     ['code','Vincula tu número como subbot con un código de 8 dígitos','.code','Pídelo en privado. Si el bot no ve tu número: .code 50212345678. Tu número queda conectado al servidor del bot, que tendrá acceso a tu WhatsApp.'],
     ['subbots','Lista de subbots conectados y su estado','.subbots'],
-    ['stopbot','Desvincula tu subbot','.stopbot'] ]},
+    ['stopbot','Desvincula tu subbot','.stopbot'],
+    ['mibot','Estadísticas de tu bot: grupos, mensajes de hoy y comandos más usados','.mibot','Solo para el dueño de cada bot',['botstats','estadisticas'],'o'],
+    ['miconfig','Cambia el nombre, el prefijo y la bienvenida de tu bot','.miconfig prefijo !','También: .miconfig nombre <nombre> y .miconfig bienvenida <mensaje> (puedes usar {usuario} y {grupo}). La bienvenida propia sale en los grupos donde tu bot es el único bot.',['config','ajustes'],'o'] ]},
   { id:'dueno', name:'Dueño', sub:'Control del bot y de los subbots', c:'#c4b5fd', cmds:[
     ['apagar','El bot deja de responder solo en este grupo (menos a su dueño)','.off',null,['off'],'o'],
     ['encender','El bot vuelve a responder en este grupo','.on',null,['on'],'o'],
