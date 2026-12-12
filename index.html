@@ -127,7 +127,7 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
 .sub code{font:600 14px ui-monospace,monospace;color:var(--mint);background:rgba(70,220,140,.12);padding:1px 6px;border-radius:6px}
 .sub .avi{margin:14px 0 0;color:var(--soft);font-size:14px;border-left:0;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .sub .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.sub .acc a{flex:1 1 150px;min-height:46px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 16px Outfit,Inter,sans-serif;text-decoration:none}
+.sub .acc a{flex:1 1 150px;min-height:46px;white-space:nowrap;letter-spacing:.01em;font-size:15px !important;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:700 16px Outfit,Inter,sans-serif;text-decoration:none}
 .sub .acc a svg{width:20px;height:20px;flex:none}
 .sub .acc .p{background:var(--mint);color:#06240f}
 .sub .acc .s{border:1.5px solid rgba(70,220,140,.5);color:var(--mint);background:rgba(70,220,140,.06)}
@@ -140,7 +140,7 @@ dialog::backdrop{background:rgba(3,6,10,.72);backdrop-filter:blur(6px);-webkit-b
 .sub .ben li b{display:inline;font:inherit;color:var(--mint);margin:0}
 .sub summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px}
 .sub summary::-webkit-details-marker{display:none}
-.sub summary h2{flex:1;font-size:19px}
+.sub summary h2{flex:1;font:700 18px/1.3 Outfit,Inter,sans-serif;letter-spacing:.01em}
 .sub .sub-ver{flex:none;display:inline-flex;align-items:center;gap:4px;font:600 13px Outfit,Inter,sans-serif;color:var(--mint);background:rgba(70,220,140,.1);border:1px solid rgba(70,220,140,.3);border-radius:999px;padding:5px 10px}
 .sub .sub-ver svg{width:16px;height:16px;transition:transform .2s}
 .sub details[open] .sub-ver svg{transform:rotate(180deg)}
@@ -262,8 +262,7 @@ footer .cor{color:#f472b6;display:inline-block;animation:late 1.6s ease-in-out i
       <ul>
         <li>Insignia <b>🤖 Dueño de subbot</b> en tu <code>.perfil</code> y 🤖 junto a tu nombre en el <code>.ranking</code></li>
         <li>Fondo exclusivo <code>.fondo holografico</code></li>
-        <li>Recordatorios por privado cuando tu <code>.daily</code> o tu renta están listos</li>
-        <li>Cofres cada 1 hora (en vez de 2) y compra por cantidad: <code>.cofre comprar legendario 10</code></li>
+        <li>Compra de cofres cada 1 hora (en vez de 2)</li>
         <li>Estadísticas con <code>.mibot</code> y tu propio nombre, prefijo y bienvenida con <code>.miconfig</code></li>
       </ul>
     </div>
@@ -344,7 +343,7 @@ const CATS = [
     ['ping','Mide qué tan rápido responde el bot','.ping'] ]},
   { id:'stickers', name:'Stickers', sub:'Fotos y videos convertidos en stickers', c:'#5cc8ff', cmds:[
     ['s','Convierte una foto o video en sticker sin marco','.s','Responde a la foto o video, o mándalo con .s como texto. Con .s c llena todo el cuadro.',['sticker']],
-    ['sa','Sticker con sonido a partir de un video','.sa','Responde a un video que tenga audio. La animación dura todo el video. Con .sa c llena todo el cuadro.'],
+    ['sa','Sticker con sonido a partir de un video','.sa','Responde a un video que tenga audio. Dura hasta 15 s. Con .sa c llena todo el cuadro y sale en máxima calidad (hasta 10 s).'],
     ['toimg','Convierte un sticker en imagen (o en video si es animado)','.toimg','Responde a un sticker. Los normales llegan como imagen PNG y los animados como video.',['toimage','img']] ]},
   { id:'imagenes', name:'Imágenes', sub:'Busca, crea y mejora imágenes', c:'#7dd3fc', cmds:[
     ['gog','Busca en internet: resumen y artículos, o imágenes','.gog volcanes de Guatemala','Para imágenes empieza con "imagen": .gog imagen quetzal',['google','buscar']],
@@ -410,7 +409,7 @@ const CATS = [
     ['cosechar','Cosecha frutas y cultivos para vender','.cosechar','Cada 10 minutos',['cosecha','granja']],
     ['inventario','Tus objetos, cofres y cuánto valen','.inventario',null,['inv','mochila']],
     ['vender','Vende tus objetos por monedas','.vender oro 2','Para vender todo: .vender todo',['sell']],
-    ['cofre','Compra y abre cofres con monedas y objetos','.cofre abrir raro','Ver precios: .cofre. Comprar: .cofre comprar raro. Tipos: común (120), raro (450), legendario (1750). Máximo 10 compras cada 2 horas (cada hora si tienes subbot 🤖). Los dueños de subbot pueden comprar varios a la vez: .cofre comprar legendario 10.',['cofres']] ]},
+    ['cofre','Compra y abre cofres por cantidad','.cofre abrir raro x5','Ver precios: .cofre. Siempre se indica la cantidad: .cofre comprar raro x5 · .cofre abrir raro x5 · .cofre abrir raro todo. Tipos: común (120), raro (450), legendario (1750). Máximo 10 compras cada 2 horas (cada hora si tienes subbot 🤖).',['cofres']] ]},
   { id:'perfil', name:'Perfil', sub:'Fondos, marcos, frase y títulos', c:'#d78bff', cmds:[
     ['fondo','Cambia el fondo de tu tarjeta','.fondo morado','Gratis: oscuro, morado, azul, rojo, verde, rosa, dorado, océano, atardecer. Los exclusivos se compran en .tienda fondos. Los dueños de subbot tienen además el fondo holografico.',['tema','color']],
     ['bio','Frase corta que sale en tu perfil','.bio Fan del café y los videojuegos','Máximo 60 letras. Para quitarla: .bio borrar',['descripcion']],
