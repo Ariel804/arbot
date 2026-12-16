@@ -396,9 +396,10 @@ const CATS = [
     ['propiedades','Tus propiedades y cuánto te pagan al día','.propiedades','Para vender una (recuperas el 50%): .propiedades vender casa',['props','bienes']],
     ['cobrar','Cobra la renta de tus propiedades','.cobrar','La renta se junta hasta 3 días; después deja de sumar',['renta']],
     ['regalar','Regálale algo de la tienda a alguien; sale en su perfil','.regalar @persona rosa','Rosa, chocolate, peluche, ramo, pastel, champan, anillo, trofeo, diamante o corona',['gift','regalo'],null,true],
-    ['casino','Berto\'s Play: juegos del casino y tus estadísticas','.casino','Apuestas de 10 a 10,000 monedas en mano. 15 segundos entre jugadas.'],
+    ['casino','Berto\'s Play: juegos del casino y tus estadísticas','.casino','Ruleta, tragamonedas y blackjack. Apuestas de 10 a 10,000 monedas en mano.'],
     ['ruleta','Ruleta de Berto\'s Play: apuesta a color, par/impar, docena o número','.ruleta 200 rojo','Rojo/negro, par/impar y bajo/alto pagan x2; docenas (d1, d2, d3) x3; un número exacto x36.',['rul']],
     ['tragamonedas','Tragamonedas de Berto\'s Play: tres iguales pagan hasta x150','.tragamonedas 100','Dos iguales pagan x1.2. También acepta todo o mitad.',['slots','slot']],
+    ['blackjack','Blackjack de Berto\'s Play: llega a 21 sin pasarte y gánale al crupier','.bj 500','Luego .bj pedir, .bj plantar o .bj doblar. Ganar paga x2, blackjack paga 3 a 2 y el empate devuelve la apuesta. La partida se juega en un solo mensaje.',['bj','21']],
     ['rifa','Rifa con pozo acumulado: el ganador se lleva todo el bote','.rifa 200','Cada moneda es un boleto. Dura 3 minutos; mínimo 2 participantes o se devuelve todo. Ver el bote: .rifa',['sorteo','loteria'],null,true] ]},
   { id:'aventura', name:'Aventura', sub:'Pesca, minería, caza, tala, exploración y más', c:'#38bdf8', cmds:[
     ['aventura','Hace todas las actividades de una vez y te da todo en un solo mensaje','.aventura','Pesca, mina, caza, tala, explora, bucea y cosecha juntos. Comparte el tiempo de espera (10 min) con los comandos sueltos.',['av','todo']],
@@ -443,7 +444,7 @@ const CATS = [
     ['delete','Elimina para todos el mensaje al que respondes','.delete','Responde al mensaje. Para borrar mensajes de otros, el bot debe ser admin.',['del','borrar','eliminar'],'a'] ]},
   { id:'subbots', name:'Subbots', sub:'Convierte tu número en bot', c:'#b9a4ff', cmds:[
     ['code','Vincula tu número como subbot con un código de 8 dígitos','.code','Pídelo en privado. Si el bot no ve tu número: .code 50212345678. Tu número queda conectado al servidor del bot, que tendrá acceso a tu WhatsApp.'],
-    ['subbots','Lista de subbots conectados y su estado','.subbots'],
+    ['subbots','Lista de subbots conectados y su estado (solo el dueño)','.subbots',null,null,'o'],
     ['stopbot','Desvincula tu subbot','.stopbot'],
     ['mibot','Estadísticas de tu bot: grupos, mensajes de hoy y comandos más usados','.mibot','Solo para el dueño de cada bot',['botstats','estadisticas'],'o'],
     ['miconfig','Cambia el nombre, el prefijo y la bienvenida de tu bot','.miconfig prefijo !','También: .miconfig nombre <nombre> y .miconfig bienvenida <mensaje> (puedes usar {usuario} y {grupo}). La bienvenida propia sale en los grupos donde tu bot es el único bot.',['config','ajustes'],'o'] ]},
