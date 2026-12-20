@@ -373,8 +373,8 @@ const CATS = [
     ['top','Ranking al azar del grupo sobre cualquier tema','.top flojos del grupo','Para elegir cuántos: .top 3 cracks',null,null,true],
     ['cuantos','Número al azar del 1 al 100 para alguien','.cuantos @persona novias tiene',null,['cuanto']],
     ['dato','Un dato curioso al azar (casi 600, sin repetir en el grupo)','.dato',null,['curiosidad']],
-    ['quiniela','Abre la quiniela de un partido para apostar monedas en el grupo','.quiniela Real Madrid','Ver cómo va: .quiniela. Al terminar el partido: .quiniela cobrar. Los admins pueden cancelarla con .quiniela cancelar (se devuelven las monedas).',['q'],null,true],
-    ['apostar','Apuesta monedas en la quiniela abierta','.apostar local 200','Opciones: local, empate o visita (o el nombre del equipo). Mínimo 50 monedas; se cierra cuando empieza el partido.',['bet'],null,true],
+    ['quiniela','Abre quinielas de partidos para apostar monedas en el grupo (hasta 5 a la vez)','.quiniela Real Madrid','Ver las abiertas: .quiniela. Ver una: .quiniela ver 2. Al terminar el partido el pozo se reparte solo. Los admins pueden cancelar con .quiniela cancelar 2 (se devuelven las monedas).',['q'],null,true],
+    ['apostar','Apuesta monedas en una quiniela del grupo','.apostar local 200','Con varias quinielas abiertas indica el número: .apostar 2 local 200. Opciones: local, empate o visita (o el nombre del equipo). Mínimo 50 monedas; se cierra cuando empieza el partido.',['bet'],null,true],
     ['confesion','Publica una confesión anónima en un grupo','.confesion Nadie sabe que reprobé cálculo','Mándalo al chat privado del bot. Si compartes varios grupos, te pregunta a cuál.',['confesar','secreto']] ]},
   { id:'economia', name:'Economía', sub:'Monedas, niveles y ranking', c:'#ffd25a', cmds:[
     ['perfil','Tu tarjeta con nivel, monedas, título y mascotas','.perfil','Con @persona ves la de otro',['profile','nivel']],
@@ -456,7 +456,7 @@ const CATS = [
     ['onsub','Vuelve a encender un subbot','.onsub 50212345678','Con "todos" enciende todos',['encendersub'],'o'],
     ['detener','Apaga el bot y TODOS los subbots hasta .reanudar','.detener',null,null,'o'],
     ['reanudar','Vuelve a activar todo después de .detener','.reanudar',null,null,'o'],
-    ['estado','Tiempo encendido, memoria, grupos y subbots','.estado',null,['status','info'],'o'],
+    ['estado','Tiempo encendido, ping, memoria, almacenamiento, CPU del servidor, grupos y subbots','.estado','Con .status cpu ves el uso del procesador hora por hora en las últimas 24 h y la hora pico.',['status','info'],'o'],
     ['setprefix','Cambia el símbolo de los comandos de este bot','.setprefix !',null,null,'o'],
     ['setname','Cambia el nombre de perfil del bot','.setname arbot',null,null,'o'] ]}
 ]
