@@ -323,6 +323,7 @@ const IC = {
   todos: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   general: '<circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/>',
   stickers: '<path d="M14 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h8l7-7V6a3 3 0 0 0-3-3h-4Z"/><path d="M14 21v-4a3 3 0 0 1 3-3h4"/><path d="M8.5 14.5c1 1 2.5 1 3.5 0"/>',
+  ia: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>',
   imagenes: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
   descargas: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
   deportes: '<circle cx="12" cy="12" r="9"/><polygon points="12 7.5 16.3 10.6 14.6 15.6 9.4 15.6 7.7 10.6"/><path d="M12 3v4.5M20.6 9.2l-4.3 1.4M17.3 19.3l-2.7-3.7M6.7 19.3l2.7-3.7M3.4 9.2l4.3 1.4"/>',
@@ -340,13 +341,17 @@ const IC = {
 const CATS = [
   { id:'general', name:'General', sub:'Lo básico del bot', c:'#46dc8c', cmds:[
     ['menu','Envía el enlace a esta guía de comandos y los comandos más usados con ese bot','.menu','Arriba muestra los 5 comandos más usados con ese bot (sin los de dueño o admins).',['help','ayuda']],
-    ['ping','Mide qué tan rápido responde el bot','.ping'] ]},
+    ['ping','Mide qué tan rápido responde el bot','.ping','Muestra dos tiempos: Bot (lo que tarda el bot en procesar) y Envío (lo que tarda WhatsApp en aceptar la respuesta).'] ]},
+  { id:'ia', name:'IA', sub:'Pregúntale lo que sea', c:'#a78bfa', cmds:[
+    ['ia','Pregúntale lo que sea a la inteligencia artificial; también analiza fotos','.ia ¿por qué el cielo es azul?','Responde a una foto con .ia ¿qué dice aquí? para que la analice. Recuerda la plática de los últimos 30 min; .ia reset la borra. Máximo 20 preguntas por persona al día.',['gog','google','buscar','pregunta']],
+    ['iag','La IA en modo grosero: te responde, pero burlándose sin filtro 😈','.iag ¿cómo hago un huevo cocido?','Contesta bien, pero con groserías. Los admins pueden apagarlo en su grupo con .iagrosera off.',['grosera','grosero']],
+    ['iagrosera','Activa o desactiva el modo grosero de la IA en el grupo','.iagrosera off','Usa .iagrosera on para volver a activarlo. Sin opción muestra cómo está.',null,'a',true] ]},
   { id:'stickers', name:'Stickers', sub:'Fotos y videos convertidos en stickers', c:'#5cc8ff', cmds:[
     ['s','Convierte una foto o video en sticker sin marco','.s','Responde a la foto o video, o mándalo con .s como texto. Con .s c llena todo el cuadro.',['sticker']],
     ['sa','Sticker con sonido a partir de un video, llena todo el cuadro','.sa','Responde a un video que tenga audio. Dura hasta 15 s. Con .sa c dura hasta 10 s y sale más fluido.'],
+    ['bs','Busca stickers animados en internet','.bs gato bailando','Agrega 2 o 3 al final para recibir más: .bs gato bailando 3. Espera 20 s entre búsquedas.',['bsticker','stickerbuscar']],
     ['toimg','Convierte un sticker en imagen (o en video si es animado)','.toimg','Responde a un sticker. Los normales llegan como imagen PNG y los animados como video.',['toimage','img']] ]},
   { id:'imagenes', name:'Imágenes', sub:'Busca, crea y mejora imágenes', c:'#7dd3fc', cmds:[
-    ['gog','Busca en internet: resumen y artículos, o imágenes','.gog volcanes de Guatemala','Para imágenes empieza con "imagen": .gog imagen quetzal',['google','buscar']],
     ['pin','Busca en Pinterest y manda 3 fotos en álbum','.pin paisajes de montaña','También acepta un enlace de Pinterest'],
     ['hd','Duplica el tamaño de una foto y la hace más nítida','.hd','Responde a una foto',['mejorar']],
     ['wanted','Póster de "Se busca" con la foto de perfil','.wanted @persona','Sin @ sale tu propio póster',['sebusca']],
